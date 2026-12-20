@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СОР</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="sticky-header" id="stickyHeader">
+    <div class="sticky-inner">
+      <div class="student-badge" id="headerStudentInfo">Код</div>
+      <div class="timer-box" id="timerBox">
+        <span aria-hidden="true">⏱</span>
+        <span id="timerDisplay">00:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Ссылка без параметров: никакого списка работ, только «пришлите ссылку». -->
+    <section id="quietScreen" class="hidden">
+      <div class="card">
+        <h1>СОР</h1>
+        <p class="quiet-note">Выберите ссылку своей работы — её даёт учитель.</p>
+      </div>
+    </section>
+
+    <!-- Работа не найдена / не загрузилась. -->
+    <section id="fatalScreen" class="hidden">
+      <div class="card fatal-card">
+        <h1 id="fatalTitle">Работа не найдена</h1>
+        <p id="fatalText">Проверьте ссылку или обратитесь к учителю.</p>
+      </div>
+    </section>
+
+    <section id="startScreen" class="hidden">
+      <div class="card">
+        <h1 id="examMainTitle">СОР</h1>
+        <p class="subtitle" id="examSubtitle"></p>
+
+        <div class="privacy-warning">
+          <strong>ВНИМАНИЕ: защита персональных данных</strong>
+          Не указывайте фамилию и имя. Введите только индивидуальный код, присвоенный учителем (например: 9А-07).
+        </div>
+
+        <ul class="rules-list">
+          <li id="ruleTime"><strong>Время выполнения:</strong> отсчёт начинается на сервере после нажатия кнопки «Начать работу» и продолжается, даже если страница обновится.</li>
+          <li id="rulePoints"><strong>Максимальный балл:</strong> баллы за задания выставляет сервер и учитель по критериям.</li>
+          <li id="ruleHonesty"><strong>Самостоятельность:</strong> вставка текста не запрещена, но каждая вставка, копирование и уход со страницы фиксируются и передаются учителю вместе с работой.</li>
+          <li id="ruleSubmit"><strong>Сдача работы:</strong> после завершения ответы уходят учителю. Повторно сдать тот же вариант той же работы с тем же кодом нельзя.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div id="startError" class="notice error hidden"></div>
+
+        <div class="form-group">
+          <label for="studentCode">Индивидуальный код ученика (без ФИО) *</label>
+          <input type="text" id="studentCode" placeholder="Например: 9А-07" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <div class="code-error" id="codeError">Нельзя вводить фамилию и имя (обнаружен пробел). Укажите только присвоенный код, например: 9А-07.</div>
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Класс *</label>
+          <input type="text" id="studentClass" placeholder="Например: 9А" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <button class="btn btn-primary" id="startBtn" disabled>Начать работу</button>
+      </div>
+    </section>
+
+    <section id="loadingScreen" class="hidden">
+      <div class="card">
+        <h2>Проверяем незавершённую работу…</h2>
+        <p class="task-intro">Таймер и ответы восстанавливаются с сервера.</p>
+        <div id="loadingError" class="notice error hidden"></div>
+        <button class="btn btn-secondary hidden" id="resumeRetryBtn">Продолжить</button>
+        <button class="btn btn-secondary" id="loadingResetBtn">Начать заново (ответы будут потеряны)</button>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <p class="work-caption" id="workCaption"></p>
+      <div id="tasksRoot"></div>
+
+      <div class="card">
+        <div id="submitNotice" class="notice error hidden"></div>
+        <div class="status-bar" id="completionStatus">Заполните все задания перед завершением работы.</div>
+        <button class="btn btn-primary" id="submitBtn">Завершить работу и отправить учителю</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="result-banner pending" id="resultBanner">
+          <h2 id="resultStatusTitle">Отправляем работу учителю…</h2>
+          <p id="resultStatusDesc" style="margin:0 0 8px 0; font-size:14px; color:#334155;">Пожалуйста, не закрывайте страницу пару секунд.</p>
+          <p id="resultExtra" style="margin:0; font-size:14px; color:#334155;"></p>
+        </div>
+
+        <div id="fallbackBlock" class="hidden">
+          <p style="font-weight:600; color:var(--danger); margin-bottom:10px;">
+            Автоматическая отправка не прошла (возможно, слабый интернет). Работа сохранена на этом устройстве.
+          </p>
+          <button class="btn btn-primary" id="retrySendBtn">Повторить отправку</button>
+          <button class="btn btn-secondary" id="downloadTxtBtn">Скачать ответы (.txt) для учителя</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
